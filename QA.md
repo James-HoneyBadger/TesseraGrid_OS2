@@ -82,3 +82,7 @@
   the original read-only base. Backup job concluded 6422528/6422528
   bytes without error, qemu-img check passed, original VM stayed running.
   Repaired clone is independently booting; guest results still pending.
+- Supplemental ASan/UBSan RLE parser fuzz: explicit 512x512 edge fixture
+  plus 5000 deterministic random/malformed inputs; 1 accepted, 4999
+  rejected, all rejections preserved the existing grid. All checks passed.
+  Host-only rle_fuzz.c retained for repeat testing.
