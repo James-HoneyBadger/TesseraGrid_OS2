@@ -1,0 +1,58 @@
+#include <os2.h>
+#include "ids.h"
+MENU ID_MAIN
+BEGIN
+    SUBMENU "~File", 10
+    BEGIN
+        MENUITEM "~Open session...", ID_OPEN
+        MENUITEM "~Save session...", ID_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "E~xit", ID_EXIT
+    END
+    SUBMENU "~Simulation", 11
+    BEGIN
+        MENUITEM "~Run / Pause", ID_RUN
+        MENUITEM "~Step", ID_STEP
+        MENUITEM "~Clear", ID_CLEAR
+        MENUITEM "~Randomize", ID_RANDOM
+        MENUITEM SEPARATOR
+        MENUITEM "~Fast", ID_FAST
+        MENUITEM "S~low", ID_SLOW
+    END
+    SUBMENU "~Automaton", 12
+    BEGIN
+        MENUITEM "Conway Life", 200
+        MENUITEM "HighLife", 201
+        MENUITEM "Brian's Brain", 202
+        MENUITEM "Wireworld", 203
+        MENUITEM "Langton's Ant", 204
+        MENUITEM "Custom B/S (default)", 205
+        MENUITEM "Generations", 206
+        MENUITEM "Hexagonal Life", 207
+        MENUITEM "Immigration", 208
+        MENUITEM "Rainbow", 209
+        MENUITEM "Elementary 1D", 210
+    END
+    SUBMENU "~Pattern", 13
+    BEGIN
+        MENUITEM "Glider", 300
+        MENUITEM "Blinker", 301
+        MENUITEM "Block", 302
+        MENUITEM "Row", 303
+        MENUITEM "Wireworld circuit", 304
+    END
+    SUBMENU "~Grid", 14
+    BEGIN
+        MENUITEM "32 x 32", 500
+        MENUITEM "64 x 64", 501
+        MENUITEM "128 x 128", 502
+        MENUITEM SEPARATOR
+        MENUITEM "Wrap", 400
+        MENUITEM "Dead boundary", 401
+        MENUITEM "Clamp", 402
+    END
+    SUBMENU "~Help", 15
+    BEGIN
+        MENUITEM "~About", ID_ABOUT
+    END
+END

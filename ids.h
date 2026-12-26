@@ -1,0 +1,15 @@
+#define ID_MAIN 100
+#define ID_RUN 101
+#define ID_STEP 102
+#define ID_CLEAR 103
+#define ID_RANDOM 104
+#define ID_OPEN 105
+#define ID_SAVE 106
+#define ID_EXIT 107
+#define ID_ABOUT 108
+#define ID_FAST 109
+#define ID_SLOW 110
+#define ID_MODE 200
+#define ID_PATTERN 300
+#define ID_BOUNDARY 400
+#define ID_SIZE 500
