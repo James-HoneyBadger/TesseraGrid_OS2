@@ -1,18 +1,38 @@
 # TesseraGrid/OS2
 
 Native 32-bit Presentation Manager port of TesseraGrid for OS/2 Warp.
-Uses the MIT-licensed classic engine from TesseraGrid Windows 2000
+The MIT-licensed classic engine is based on TesseraGrid Windows 2000
 (upstream revision 276fac8320f436641828655532f5dcc84b56cf65).
 The original copyright and MIT license are retained.
 
-Build on Linux with Open Watcom v2: set WATCOM and run ./build.sh.
-Copy TESSERA.EXE to OS/2 and launch it from the Workplace Shell.
-Use the menus to select automata, patterns, grid size, boundary and
-simulation controls. Click a cell to cycle its state; this pauses execution.
-Open and save compatible TGC session files.
+## Build and run
 
-Initial scope: eleven automata and built-in patterns, native file dialogs,
-fixed grid sizes, status display, timer-driven simulation. Custom rule
-editing, analysis/history UI and RLE import are not yet implemented.
-See the original engine tests for headless behavior.
-No release until native OS/2 build and runtime testing are complete.
+Set WATCOM to Open Watcom v2 (tested with 2026-12-05 Linux x64) and run
+./build.sh. It builds TESSERA.EXE (GUI), TGTEST.EXE (engine tests), and
+TGFEAT.EXE (new feature tests). Run the tests in a writable guest folder.
+
+Copy TESSERA.EXE to HPFS and run it. Use the native menus:
+- File: open/save TGC sessions or import binary Life RLE.
+- Simulation: run/pause, step, clear, randomize, Fast/Slow.
+- Automaton: 11 modes. Edit rules for custom B/S, Generations (3-16
+  states) and elementary (0-255) automata. In other modes applying
+  the rule dialog switches to custom B/S and maps occupied cells to live.
+- Pattern: glider, blinker, block, row, Wireworld circuit.
+- Grid: 32 through 512 cells per side, wrap, dead boundary or clamp;
+  Hex and Ant retain their engine-specific wrapping behavior.
+- History: back/forward through the most recent 100 snapshots;
+  changing after going back discards future history. Analysis shows
+  population, state counts, entropy, occupied bounds and cycle period;
+  the optional population chart tracks retained snapshots. A rule
+  change, edit or history navigation resets cycle detection.
+- Mouse click cycles a cell's state and pauses execution.
+
+RLE import accepts standard binary b/o/$/! patterns with x/y header,
+optional B/S rule or legacy survival/birth notation, max 512x512.
+The pattern is centered in a power-of-two square. Invalid input leaves
+the grid unchanged. Extended multistate RLE is not supported.
+TGC sessions retain auxiliary state and custom rules. History is
+in-memory only and is not stored in TGC. The native engine is serial.
+
+This is an unreleased qualification candidate. Native GUI and endurance
+checks must pass before packaging and publication.

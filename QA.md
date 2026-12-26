@@ -56,3 +56,18 @@
 - A 30-minute screenshot/status collector is running under
   vm/endurance-20261226; this is IN PROGRESS, not a PASS. Endurance,
   remaining UI checks and packaging are still release blockers.
+
+## Expanded native feature candidate — 2026-12-26 (UNRELEASED)
+
+- Separate candidate tree and VM overlay; current original VM endurance
+  continues. No modification to original VDI or previous application.
+- Added native rule editor, binary RLE import (transactional), history
+  back/forward and optional population graph, metrics/entropy/cycle
+  dialog, 256 and 512 grids, unique Randomize mnemonic, and memory
+  bitmap painting (fallback to direct rendering if allocation fails).
+- Both host regression programs compiled with warnings-as-errors and
+  AddressSanitizer/UndefinedBehaviorSanitizer and passed; leak detection
+  enabled. Open Watcom cross-build produced all three native LX programs.
+- VM candidate boot/guest execution/GUI validation/packaging/new endurance
+  remain pending. Original VM endurance at sample 10: generation 5548,
+  4096 occupied cells, 128x128, running. No release.

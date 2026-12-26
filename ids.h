@@ -13,3 +13,13 @@
 #define ID_PATTERN 300
 #define ID_BOUNDARY 400
 #define ID_SIZE 500
+#define ID_IMPORT 111
+#define ID_RULE 112
+#define ID_UNDO 113
+#define ID_REDO 114
+#define ID_METRICS 115
+#define ID_DLG_RULE 600
+#define ID_BS 601
+#define ID_STATES 602
+#define ID_ELEMENTARY 603
+#define ID_CHART 116
