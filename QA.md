@@ -110,3 +110,16 @@
 - Original fallback continuation canceled before it touched the baseline.
   Remaining: review completed candidate endurance evidence, pause/exit
   and relaunch after endurance, final smoke and release gate review.
+
+### Baseline endurance conclusion
+- PASS: all 31 samples captured from 10:53:23 to 11:23:34 CST,
+  128x128 Wireworld, 4096 occupied cells. Final sampled generation
+  15407; Pause accepted at generation 15589, confirming responsiveness.
+  VM left running with simulation paused. Evidence sample-30.png and
+  endurance-complete-paused.png. Base VDI mode 0400 and SHA256 unchanged
+  after both VM activities (6719c2c46b0dfaf266c65e6778181ecf3c179ee2c849647cc9d288a0cdb7849a).
+- Expanded final candidate sample 1: generation 467, history 100/100,
+  256x256 and 2913 occupied cells; host RSS 183860 KiB unchanged
+  from sample 0. New 30-minute collector remains RUNNING; not marked PASS.
+  Final revised QA ISO and ZIP extracted checksums and CRC passed.
+  Guest review after complete, final smoke and publication gate pending.
