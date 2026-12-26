@@ -15,3 +15,44 @@
 - Native guest runtime, file dialogs, PM painting, menu operation, mouse
   editing, timers and target-hardware compatibility remain unverified.
 - No release or publication.
+
+## Acer native qualification — 2026-12-26
+
+- Transferred original VDI to Acer external SSD; base is mode 0400.
+  SHA-256 verified again after guest repair:
+  6719c2c46b0dfaf266c65e6778181ecf3c179ee2c849647cc9d288a0cdb7849a.
+  VDI image check passed; MBR 55aa, active type 07 at LBA 63,
+  41929587 sectors, three unused entries. Guest reports C: HPFS.
+  All writes are to warp-working.qcow2. No original changes.
+- KVM with Pentium III/no APIC, no ACPI/HPET, 128 MiB, one CPU and no
+  network booted Warp 4.52 to Workplace Shell after old driver warnings.
+- Open Watcom build passed, native LX PM TESSERA.EXE and LX console TGTEST.EXE.
+  Guest executed TGTEST.EXE: all modes, determinism, sessions, Wireworld
+  migration, entropy, history and auxiliary-state checks passed.
+  Single/two-worker equivalence fixture passed; actual OS/2 worker is serial.
+- Native PM launch, glider, step (gen 1), run/pause (gen 18), clear (gen 0,
+  cells 0), save/open (restored gen 18, cells 5) and orderly exit PASSED.
+  Evidence: vm/test-result.png, tessera-start.png, step.png, paused.png,
+  cleared.png, restored.png and after-exit.png.
+- Guest repair succeeded: commented five incompatible device lines and
+  renamed obsolete VirtualBox/network STARTUP.CMD. Backups CONFIG.ORI and
+  STARTUP.ORI in C:\TGQA; original VDI untouched. Reboot verification pending.
+- Launch helper vm/start-warp.sh refuses duplicate VM startup; syntax checked.
+- Remaining: clean restart, menu/pattern/boundary/grid/mouse qualification,
+  endurance, UI review and packaging. No release authorized while any gate
+  is open. Native PM port currently excludes custom-rule editing,
+  analysis/history UI, and RLE import.
+
+### Post-repair boot and UI
+- Reboot via guest Ctrl-Alt-Del, reached WPS unattended in about 3 minutes.
+  No former driver prompt or network requester prompt observed. HPFS
+  mounted, command window and pointer responsive. Guest remains offline;
+  unsupported audio devices also disabled.
+- Repeated TGTEST.EXE after reboot: passed. TESSERA.EXE launched from HPFS.
+  Mouse click increased population from 5 to 6; Wireworld mode, 128x128
+  grid, circuit pattern (32 occupied cells), Dead boundary selection,
+  randomization (4096 occupied cells), Fast and Run controls exercised.
+  Running generation increased from 22 to 112.
+- A 30-minute screenshot/status collector is running under
+  vm/endurance-20261226; this is IN PROGRESS, not a PASS. Endurance,
+  remaining UI checks and packaging are still release blockers.
