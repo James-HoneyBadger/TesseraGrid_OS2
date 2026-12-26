@@ -5,6 +5,18 @@ The MIT-licensed classic engine is based on TesseraGrid Windows 2000
 (upstream revision 276fac8320f436641828655532f5dcc84b56cf65).
 The original copyright and MIT license are retained.
 
+[Download v1.0.0](https://github.com/James-HoneyBadger/TesseraGrid_OS2/releases/tag/v1.0.0) · Maintained by James Temple as a personal project.
+
+## Running natively on OS/2 Warp 4.52
+
+![TesseraGrid/OS2 running Conway Life in native OS/2 Presentation Manager, with the Workplace Shell visible](docs/screenshots/os2-warp-running.png)
+
+*Actual native 32-bit Presentation Manager program running in a virtualized OS/2 Warp 4.52 guest on x86, not a Windows compatibility session.*
+
+![TesseraGrid/OS2 running a 256×256 Conway Life grid with population history](docs/screenshots/os2-warp-population-history.png)
+
+*The 256×256 endurance qualification run with rolling population history.*
+
 ## Build and run
 
 Set WATCOM to Open Watcom v2 (tested with 2026-12-05 Linux x64) and run
@@ -34,5 +46,6 @@ the grid unchanged. Extended multistate RLE is not supported.
 TGC sessions retain auxiliary state and custom rules. History is
 in-memory only and is not stored in TGC. The native engine is serial.
 
-This is an unreleased qualification candidate. Native GUI and endurance
-checks must pass before packaging and publication.
+Version 1.0.0 targets OS/2 Warp 4.52. Native qualification is on an
+x86 virtual machine; physical 486 hardware has not been tested.
+See QA.md for qualification evidence and limitations.

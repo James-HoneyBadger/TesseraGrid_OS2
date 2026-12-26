@@ -7,3 +7,6 @@
 
 *.o
 build.log
+
+.DS_Store
+qa-artifacts/

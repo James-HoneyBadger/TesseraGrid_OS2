@@ -1,0 +1,16 @@
+name: OS/2 port release qualification
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portable engine, feature and RLE fuzz regression
+        run: ./host-test.sh
