@@ -71,3 +71,14 @@
 - VM candidate boot/guest execution/GUI validation/packaging/new endurance
   remain pending. Original VM endurance at sample 10: generation 5548,
   4096 occupied cells, 128x128, running. No release.
+- Private ISO extracted and all manifest hashes matched; private ZIP
+  CRC check passed. Identical hash-verified copies stored on Studio external
+  HBU volume. No release tag, push or publication.
+- Original baseline reached sample 15, generation 8077 at 11:08:26,
+  with unchanged 4096 occupied Wireworld cells.
+- Initial independent pristine candidate overlay encountered a QEMU/KVM
+  special-register error (internal-error status); preserved its boot log.
+  Recovery used QMP live drive-backup sync=top to a new QCOW2 backed by
+  the original read-only base. Backup job concluded 6422528/6422528
+  bytes without error, qemu-img check passed, original VM stayed running.
+  Repaired clone is independently booting; guest results still pending.
