@@ -31,7 +31,8 @@ static BOOL show_chart;
 static LONG footer(void) { return STATUS_HEIGHT+(show_chart?64:0); }
 static const LONG colors[] = {
     0xF5F3EA, 0x517A56, 0x577D9C, 0xB78249, 0x996A95,
-    0xAB5959, 0x649B93, 0xA8A15F
+    0xAB5959, 0x649B93, 0xA8A15F, 0x3D5679, 0x98623D, 0x764C6F,
+    0x32796D, 0xA97883, 0x80975D, 0x62718A, 0xBE925D
 };
 
 static void layout(HWND hwnd) {
@@ -44,6 +45,10 @@ static void layout(HWND hwnd) {
     if (cell < 1) cell = 1;
     left = (r.xRight - (LONG)grid.w * cell) / 2;
     bottom = footer() + (r.yTop - footer() - (LONG)grid.h * cell) / 2;
+}
+static void fit_large_grid(void) {
+    if (grid.w>=512 || grid.h>=512)
+        WinSetWindowPos(frame,HWND_TOP,0,0,0,0,SWP_MAXIMIZE|SWP_ACTIVATE);
 }
 static void refresh(HWND hwnd) {
     char title[96];
@@ -90,8 +95,13 @@ static int numeric(const char *s,unsigned min,unsigned max,unsigned *out) {
 static MRESULT EXPENTRY rules(HWND dlg, ULONG msg, MPARAM mp1, MPARAM mp2) {
     char text[32], st[32], er[32];
     unsigned b,v,n,r,i;
+    SWP pos;
     switch(msg) {
     case WM_INITDLG:
+        if (WinQueryWindowPos(dlg,&pos))
+            WinSetWindowPos(dlg,HWND_TOP,
+                (WinQuerySysValue(HWND_DESKTOP,SV_CXSCREEN)-pos.cx)/2,
+                (WinQuerySysValue(HWND_DESKTOP,SV_CYSCREEN)-pos.cy)/2,0,0,SWP_MOVE);
         format_bs(text,grid.birth,grid.survive);
         WinSetDlgItemText(dlg,ID_BS,text);
         sprintf(st,"%u",grid.states); WinSetDlgItemText(dlg,ID_STATES,st);
@@ -170,7 +180,7 @@ static void session(HWND hwnd, BOOL save, BOOL rle) {
             if (!save_grid(&grid, dlg.szFullFile)) message(hwnd, "Unable to save session.");
         } else if (!(rle ? import_rle(&grid,dlg.szFullFile) : load_grid(&grid, dlg.szFullFile))) {
             message(hwnd, rle ? "Invalid or unsupported binary RLE pattern." : "Invalid or unreadable TesseraGrid session.");
-        } else remember(hwnd,TRUE);
+        } else { remember(hwnd,TRUE); fit_large_grid(); }
     }
     refresh(hwnd);
 }
@@ -258,7 +268,7 @@ static void paint(HWND hwnd) {
             rect.xRight = rect.xLeft + cell - (cell > 4);
             rect.yBottom = bottom + (LONG)(grid.h - 1 - y) * cell;
             rect.yTop = rect.yBottom + cell - (cell > 4);
-            WinFillRect(ps, &rect, colors[1 + (state - 1) % 7]);
+            WinFillRect(ps, &rect, colors[state]);
         }
     }
     if (grid.mode == ANT) {
@@ -268,9 +278,15 @@ static void paint(HWND hwnd) {
         rect.yTop = rect.yBottom + cell;
         WinFillRect(ps, &rect, 0xC04949);
     }
+    WinQueryWindowRect(hwnd,&rect);
+    if (rect.yTop>footer()) rect.yTop=footer();
+    WinFillRect(ps,&rect,0xE6E6DC);
     chart(ps,hwnd);
     sprintf(status, "Gen: %lu   Cells: %lu   %ux%u   %s",
             grid.gen, grid.pop, grid.w, grid.h, running ? "Running" : "Paused");
+    WinQueryWindowRect(hwnd,&rect);
+    if ((LONG)grid.w*cell>rect.xRight || (LONG)grid.h*cell>rect.yTop-footer())
+        strcat(status,"   (Maximize to view)");
     point.x = 8; point.y = 7;
     GpiSetColor(ps, 0x23372B);
     GpiCharStringAt(ps, &point, (LONG)strlen(status), status);
@@ -297,7 +313,7 @@ static MRESULT EXPENTRY client(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2) {
         layout(hwnd);
         x = (LONG)SHORT1FROMMP(mp1) - left;
         y = (LONG)SHORT2FROMMP(mp1) - bottom;
-        if (x >= 0 && y >= 0 && x < (LONG)grid.w * cell && y < (LONG)grid.h * cell) {
+        if ((LONG)SHORT2FROMMP(mp1)>=footer() && x >= 0 && y >= 0 && x < (LONG)grid.w * cell && y < (LONG)grid.h * cell) {
             stop(hwnd);
             idx = (unsigned long)(grid.h - 1 - y / cell) * grid.w + x / cell;
             grid.cells[idx] = (unsigned char)((grid.cells[idx] + 1) % (maxstate(&grid) + 1));
@@ -324,7 +340,7 @@ static MRESULT EXPENTRY client(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2) {
             unsigned n=32U<<(id-ID_SIZE), b=grid.birth, v=grid.survive, st=grid.states, er=grid.rule, bound=grid.boundary;
             stop(hwnd); reset(&grid, grid.mode, n, n);
             grid.birth=b; grid.survive=v; grid.states=st; grid.rule=er; grid.boundary=bound;
-            pattern(&grid, 0); remember(hwnd,TRUE);
+            pattern(&grid, 0); remember(hwnd,TRUE); fit_large_grid();
         } else switch (id) {
         case ID_RUN: toggle(hwnd); break;
         case ID_STEP: stop(hwnd); advance(hwnd); break;

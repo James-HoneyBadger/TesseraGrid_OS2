@@ -86,3 +86,27 @@
   plus 5000 deterministic random/malformed inputs; 1 accepted, 4999
   rejected, all rejections preserved the existing grid. All checks passed.
   Host-only rle_fuzz.c retained for repeat testing.
+- Repaired clone successfully completed HPFS CHKDSK and started WPS.
+  Guest QA.CMD executed TGTEST.EXE and TGFEAT.EXE: both PASSED on native
+  32-bit Warp 4.52; screenshot candidate-vm/native-regression.png.
+- Native GUI: custom B36/S23 accepted and verified through metrics;
+  invalid B9/S23 rejected; four-state Generations applied; step/undo/redo
+  restored generations 1/2; population graph displayed; standard glider
+  RLE imported as 5 cells, malformed RLE rejected without altering it;
+  Elementary rule 90 saved, cleared and restored at generation 2,
+  population 5. All observed in PM screenshots.
+- Found 512x512 layout overlap in default window. Fixed automatic
+  maximize for large grids, footer repaint and footer click exclusion,
+  15 distinct state colors, centered rules dialog. Rebuilt successfully.
+  Final TESSERA.EXE SHA256:
+  06245b45428cf122152b32c987193d1b913d75c777d1ecae276fe08a4921a696.
+  TGTEST and TGFEAT binaries unchanged (identical SHA256).
+  Verified 512x512 auto-maximize, unobscured chart/status, single step,
+  centered native rule dialog, 256x256 randomization and fast run.
+- Final candidate running 256x256 Conway Life with rolling 100-snapshot
+  history and graphical chart; 30-minute collector started 11:21:52 CST
+  in candidate-vm/endurance-layout-fixed. Original baseline still
+  running independently, sample 28 gen 14378. No automatic release.
+- Original fallback continuation canceled before it touched the baseline.
+  Remaining: review completed candidate endurance evidence, pause/exit
+  and relaunch after endurance, final smoke and release gate review.
